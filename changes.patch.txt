@@ -1,0 +1,436 @@
+ (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
+diff --git a/README.md b/README.md
+index f3d1ee740e77e0a24fe7ece04aae03657b734252..9a7a184d4e4e9b9478ec50fc2d258bcd755ecec1 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1,24 @@
+-# khisa.ge
+\ No newline at end of file
++# Khisa Website
++
++Static website for Georgian wooden interior design business.
++
++## File Structure
++- index.html
++- services.html
++- portfolio.html
++- about.html
++- contact.html
++- assets/
++  - css/styles.min.css
++  - js/main.min.js
++  - images/
++
++## Run Locally
++1. Install a simple static server (e.g., using Node's `serve`):
++   ```bash
++   npx serve .
++   ```
++2. Open `http://localhost:3000` in your browser.
++
++## Deploy
++Upload the repository contents to any HTTPS-capable web server or static hosting provider (e.g., Nginx, Apache, Netlify). Ensure the domain `khisa.ge` points to the server and has an SSL certificate.
+diff --git a/about.html b/about.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1fe1db862cfda81c042c10d97d8b053d041b402
+--- /dev/null
++++ b/about.html
+@@ -0,0 +1,39 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8" />
++<meta name="viewport" content="width=device-width, initial-scale=1.0" />
++<title>About - Khisa</title>
++<meta name="description" content="Learn about Khisa's story and values." />
++<meta property="og:title" content="About - Khisa" />
++<meta property="og:description" content="Learn about Khisa's story and values." />
++<meta property="og:type" content="website" />
++<meta property="og:url" content="https://khisa.ge/about.html" />
++<meta property="og:image" content="https://khisa.ge/assets/images/hero.webp" />
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" integrity="sha384-hash" crossorigin="anonymous">
++<link rel="stylesheet" href="assets/css/styles.min.css" />
++</head>
++<body class="font-sans text-gray-800 bg-white">
++<header class="p-4 shadow-md bg-amber-50">
++  <nav class="container mx-auto flex justify-between items-center">
++    <a href="index.html" class="text-2xl font-bold text-amber-700">Khisa</a>
++    <ul class="flex space-x-4">
++      <li><a href="services.html" class="hover:underline">Services</a></li>
++      <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
++      <li><a href="about.html" class="hover:underline">About</a></li>
++      <li><a href="contact.html" class="hover:underline">Contact</a></li>
++    </ul>
++  </nav>
++</header>
++<main class="container mx-auto px-4 py-12">
++  <h1 class="text-3xl font-bold text-center mb-8 text-amber-700" data-animate>About Us</h1>
++  <div class="max-w-3xl mx-auto space-y-6 opacity-0 translate-y-6" data-animate>
++    <p>Founded in Tbilisi, Khisa is dedicated to crafting high-quality wooden interiors that reflect the beauty of Georgia's natural landscapes. Our team combines traditional craftsmanship with modern design to create spaces that feel both timeless and personal.</p>
++    <p>We value sustainability, using responsibly sourced materials and eco-friendly finishes. Every project is approached with attention to detail and a passion for woodworking.</p>
++  </div>
++</main>
++<footer class="bg-amber-50 text-center p-4">&copy; <span id="year"></span> Khisa</footer>
++<script defer src="assets/js/main.min.js"></script>
++<script defer>document.getElementById('year').textContent=new Date().getFullYear();</script>
++</body>
++</html>
+diff --git a/assets/css/styles.min.css b/assets/css/styles.min.css
+new file mode 100644
+index 0000000000000000000000000000000000000000..511bb355474a6e0ba82a8aff7e07ba8f21a1ed56
+--- /dev/null
++++ b/assets/css/styles.min.css
+@@ -0,0 +1 @@
++html{scroll-behavior:smooth}
+diff --git a/assets/images/hero.webp b/assets/images/hero.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..f0dfb8799830e646ba839401d734809d249b37ee
+GIT binary patch
+literal 2676
+zcmWIYbaTt$Vqge&bqWXzuuw<<vJ1=@=Q3(Ju(dGT<(kd(T%xSBP=SM?fwwa=?_qhO
+z+#U7@3=G0I*!SJE<geXSB=<YziS4(OC#v60p78y)y5jq7e$MxE=CqGWj|R(Vav049
+wqou=WsW@62j8>APjRV>@iVPVT{{7#gT>t+^=#C`GRsa7#l6>)1k71Aj08@~sV*mgE
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/portfolio1.webp b/assets/images/portfolio1.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..84676c046dd1fb09614fc1a2c0f4ebfa8226530d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+fgfTGu`@coG{{N5A9Z8a_{{Md@`Qob{1IYjY6#ewr
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/portfolio2.webp b/assets/images/portfolio2.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..84676c046dd1fb09614fc1a2c0f4ebfa8226530d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+fgfTGu`@coG{{N5A9Z8a_{{Md@`Qob{1IYjY6#ewr
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/portfolio3.webp b/assets/images/portfolio3.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..84676c046dd1fb09614fc1a2c0f4ebfa8226530d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+fgfTGu`@coG{{N5A9Z8a_{{Md@`Qob{1IYjY6#ewr
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/portfolio4.webp b/assets/images/portfolio4.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..84676c046dd1fb09614fc1a2c0f4ebfa8226530d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+fgfTGu`@coG{{N5A9Z8a_{{Md@`Qob{1IYjY6#ewr
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/portfolio5.webp b/assets/images/portfolio5.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..84676c046dd1fb09614fc1a2c0f4ebfa8226530d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+fgfTGu`@coG{{N5A9Z8a_{{Md@`Qob{1IYjY6#ewr
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/portfolio6.webp b/assets/images/portfolio6.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..84676c046dd1fb09614fc1a2c0f4ebfa8226530d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+fgfTGu`@coG{{N5A9Z8a_{{Md@`Qob{1IYjY6#ewr
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/service-decor.webp b/assets/images/service-decor.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee484953b92f9f11da6ecfd64b958eef6765dfb4
+GIT binary patch
+literal 942
+zcmWIYbaPwA%)k)t>J$(bV4*Mz$lj32FqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?b*r2;X4echi!;c2kku@02ID-%g&Wemi->_uJ}<@3;9m-_M!TJ}NyLEThQ*kqyEa
+c82<g=`K$i_wcGn=-(&y3qN8b&0RyQ30Qr;ix&QzG
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/service-flooring.webp b/assets/images/service-flooring.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd866503590ca25aa4c638a491a2f692f0299c7e
+GIT binary patch
+literal 944
+zcmWIYbaPw5%)k)t>J$(bV4*Mv$lj32FqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?b*rh)p|rqWbOR3Eyw4E56_6=X^hBPW!%_mi)DwisXK$JhA;YDm@x3qsaj&8@y&<
+f`1gPNyZZlYeR^so_W!!DMc&F!gk4C4fiwUBl(qDD
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/service-furniture.webp b/assets/images/service-furniture.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..ecd3674f31b7a78f5319dc433376bc1334a7a44d
+GIT binary patch
+literal 946
+zcmWIYbaPw9%)k)t>J$(bV4*M%$o`PYFqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?gUQU|<lw!M^XNC4cRvBDvowPi()PJW>62@`UfV)fL}w^K-tRGpBu2dNf!@lLI0f
+ggfTGu`(Lp9|Nm2=4>s<e`Tzgpvd6sN7ch_t0HWsiOaK4?
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/images/service-panels.webp b/assets/images/service-panels.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..da34772683c933ace043612f54574dce0644027f
+GIT binary patch
+literal 948
+zcmWIYbaPw7%)k)t>J$(bV4<)8$lj32FqctFfjNT7F4t_P=MrV5g$f)D4ZNM1c@N7I
+z<?b*r2;X4echi!;c2kku@02ID-%g&Wemi-hfX$qCOyLRNZ>uZ5-{$9hKW9`L5n7|c
+oGNO`09|Oa`{|k=(|9@liv;$M*|NqICW3ALXk+i`ejDb`D06S~;8vp<R
+
+literal 0
+HcmV?d00001
+
+diff --git a/assets/js/main.min.js b/assets/js/main.min.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..1762b6d412c1aa86d775d4697018451d8c317dd4
+--- /dev/null
++++ b/assets/js/main.min.js
+@@ -0,0 +1 @@
++document.addEventListener("DOMContentLoaded",function(){const e=document.querySelectorAll("[data-animate]"),t=new IntersectionObserver(o=>{o.forEach(o=>{o.isIntersecting&&(o.target.classList.remove("opacity-0","translate-y-6"),t.unobserve(o.target))})},{threshold:.1});e.forEach(e=>{t.observe(e)});const o=document.getElementById("contactForm");o&&o.addEventListener("submit",e=>{const t=o.querySelector("input[name=hp]");if(t.value){e.preventDefault();return}const n=o.name.value.trim(),a=o.email.value.trim(),r=o.message.value.trim();/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)&&n&&r||(e.preventDefault(),alert("Please fill in all fields correctly."))})});
+diff --git a/contact.html b/contact.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..52cc0a2324e270210c907afa6d06cb0b080ac6b4
+--- /dev/null
++++ b/contact.html
+@@ -0,0 +1,47 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8" />
++<meta name="viewport" content="width=device-width, initial-scale=1.0" />
++<title>Contact - Khisa</title>
++<meta name="description" content="Contact Khisa for wooden interior design services." />
++<meta property="og:title" content="Contact - Khisa" />
++<meta property="og:description" content="Contact Khisa for wooden interior design services." />
++<meta property="og:type" content="website" />
++<meta property="og:url" content="https://khisa.ge/contact.html" />
++<meta property="og:image" content="https://khisa.ge/assets/images/hero.webp" />
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" integrity="sha384-hash" crossorigin="anonymous">
++<link rel="stylesheet" href="assets/css/styles.min.css" />
++</head>
++<body class="font-sans text-gray-800 bg-white">
++<header class="p-4 shadow-md bg-amber-50">
++  <nav class="container mx-auto flex justify-between items-center">
++    <a href="index.html" class="text-2xl font-bold text-amber-700">Khisa</a>
++    <ul class="flex space-x-4">
++      <li><a href="services.html" class="hover:underline">Services</a></li>
++      <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
++      <li><a href="about.html" class="hover:underline">About</a></li>
++      <li><a href="contact.html" class="hover:underline">Contact</a></li>
++    </ul>
++  </nav>
++</header>
++<main class="container mx-auto px-4 py-12">
++  <h1 class="text-3xl font-bold text-center mb-8 text-amber-700" data-animate>Contact Us</h1>
++  <div class="grid md:grid-cols-2 gap-8">
++    <form id="contactForm" action="#" method="POST" class="space-y-4 opacity-0 translate-y-6" data-animate>
++      <input type="text" name="name" placeholder="Name" class="w-full border p-2" required />
++      <input type="email" name="email" placeholder="Email" class="w-full border p-2" required />
++      <input type="text" name="hp" class="hidden" tabindex="-1" autocomplete="off" />
++      <textarea name="message" placeholder="Message" class="w-full border p-2 h-32" required></textarea>
++      <button type="submit" class="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800">Send</button>
++    </form>
++    <div class="opacity-0 translate-y-6" data-animate>
++      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.2742960523977!2d44.79353027676797!3d41.71657870198527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440ce864861fe9%3A0x4693a2b8d0baa7af!2sTbilisi%2C%20Georgia!5e0!3m2!1sen!2sge!4v1695134240000!5m2!1sen!2sge" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Khisa location"></iframe>
++    </div>
++  </div>
++</main>
++<footer class="bg-amber-50 text-center p-4">&copy; <span id="year"></span> Khisa</footer>
++<script defer src="assets/js/main.min.js"></script>
++<script defer>document.getElementById('year').textContent=new Date().getFullYear();</script>
++</body>
++</html>
+diff --git a/index.html b/index.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..0c7783e810844437fb34fb3ee43a7a49b961425d
+--- /dev/null
++++ b/index.html
+@@ -0,0 +1,39 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8" />
++<meta name="viewport" content="width=device-width, initial-scale=1.0" />
++<title>Khisa - Wooden Interior Design</title>
++<meta name="description" content="Khisa creates elegant wooden interiors in Georgia." />
++<meta property="og:title" content="Khisa - Wooden Interior Design" />
++<meta property="og:description" content="Khisa creates elegant wooden interiors in Georgia." />
++<meta property="og:type" content="website" />
++<meta property="og:url" content="https://khisa.ge/" />
++<meta property="og:image" content="https://khisa.ge/assets/images/hero.webp" />
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" integrity="sha384-hash" crossorigin="anonymous">
++<link rel="stylesheet" href="assets/css/styles.min.css" />
++</head>
++<body class="font-sans text-gray-800 bg-white">
++<header class="p-4 shadow-md bg-amber-50">
++  <nav class="container mx-auto flex justify-between items-center">
++    <a href="index.html" class="text-2xl font-bold text-amber-700">Khisa</a>
++    <ul class="flex space-x-4">
++      <li><a href="services.html" class="hover:underline">Services</a></li>
++      <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
++      <li><a href="about.html" class="hover:underline">About</a></li>
++      <li><a href="contact.html" class="hover:underline">Contact</a></li>
++    </ul>
++  </nav>
++</header>
++<section class="h-screen bg-cover bg-center flex items-center justify-center" style="background-image:url('assets/images/hero.webp')" data-animate>
++  <div class="bg-white bg-opacity-80 p-8 rounded shadow text-center opacity-0 translate-y-6">
++    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-amber-700">Warm Wooden Interiors</h1>
++    <p class="mb-6">Crafting bespoke wooden designs for homes and offices in Georgia.</p>
++    <a href="contact.html" class="bg-amber-700 text-white px-6 py-3 rounded hover:bg-amber-800">Contact Us</a>
++  </div>
++</section>
++<footer class="bg-amber-50 text-center p-4">&copy; <span id="year"></span> Khisa</footer>
++<script defer src="assets/js/main.min.js"></script>
++<script defer>document.getElementById('year').textContent=new Date().getFullYear();</script>
++</body>
++</html>
+diff --git a/portfolio.html b/portfolio.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..ed427be3d2936679c6766c6adb4380b8da6925b5
+--- /dev/null
++++ b/portfolio.html
+@@ -0,0 +1,43 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8" />
++<meta name="viewport" content="width=device-width, initial-scale=1.0" />
++<title>Portfolio - Khisa</title>
++<meta name="description" content="View Khisa's wooden interior portfolio." />
++<meta property="og:title" content="Portfolio - Khisa" />
++<meta property="og:description" content="View Khisa's wooden interior portfolio." />
++<meta property="og:type" content="website" />
++<meta property="og:url" content="https://khisa.ge/portfolio.html" />
++<meta property="og:image" content="https://khisa.ge/assets/images/portfolio1.webp" />
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" integrity="sha384-hash" crossorigin="anonymous">
++<link rel="stylesheet" href="assets/css/styles.min.css" />
++</head>
++<body class="font-sans text-gray-800 bg-white">
++<header class="p-4 shadow-md bg-amber-50">
++  <nav class="container mx-auto flex justify-between items-center">
++    <a href="index.html" class="text-2xl font-bold text-amber-700">Khisa</a>
++    <ul class="flex space-x-4">
++      <li><a href="services.html" class="hover:underline">Services</a></li>
++      <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
++      <li><a href="about.html" class="hover:underline">About</a></li>
++      <li><a href="contact.html" class="hover:underline">Contact</a></li>
++    </ul>
++  </nav>
++</header>
++<main class="container mx-auto px-4 py-12">
++  <h1 class="text-3xl font-bold text-center mb-8 text-amber-700" data-animate>Portfolio</h1>
++  <div class="grid md:grid-cols-3 gap-6">
++    <img src="assets/images/portfolio1.webp" alt="Project 1" class="w-full h-48 object-cover rounded opacity-0 translate-y-6" loading="lazy" data-animate />
++    <img src="assets/images/portfolio2.webp" alt="Project 2" class="w-full h-48 object-cover rounded opacity-0 translate-y-6" loading="lazy" data-animate />
++    <img src="assets/images/portfolio3.webp" alt="Project 3" class="w-full h-48 object-cover rounded opacity-0 translate-y-6" loading="lazy" data-animate />
++    <img src="assets/images/portfolio4.webp" alt="Project 4" class="w-full h-48 object-cover rounded opacity-0 translate-y-6" loading="lazy" data-animate />
++    <img src="assets/images/portfolio5.webp" alt="Project 5" class="w-full h-48 object-cover rounded opacity-0 translate-y-6" loading="lazy" data-animate />
++    <img src="assets/images/portfolio6.webp" alt="Project 6" class="w-full h-48 object-cover rounded opacity-0 translate-y-6" loading="lazy" data-animate />
++  </div>
++</main>
++<footer class="bg-amber-50 text-center p-4">&copy; <span id="year"></span> Khisa</footer>
++<script defer src="assets/js/main.min.js"></script>
++<script defer>document.getElementById('year').textContent=new Date().getFullYear();</script>
++</body>
++</html>
+diff --git a/services.html b/services.html
+new file mode 100644
+index 0000000000000000000000000000000000000000..6694ec9afea45237dd335ae1c3b3115934850cd6
+--- /dev/null
++++ b/services.html
+@@ -0,0 +1,57 @@
++<!DOCTYPE html>
++<html lang="en">
++<head>
++<meta charset="UTF-8" />
++<meta name="viewport" content="width=device-width, initial-scale=1.0" />
++<title>Services - Khisa</title>
++<meta name="description" content="Explore Khisa's wooden interior services." />
++<meta property="og:title" content="Services - Khisa" />
++<meta property="og:description" content="Explore Khisa's wooden interior services." />
++<meta property="og:type" content="website" />
++<meta property="og:url" content="https://khisa.ge/services.html" />
++<meta property="og:image" content="https://khisa.ge/assets/images/service-panels.webp" />
++<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" integrity="sha384-hash" crossorigin="anonymous">
++<link rel="stylesheet" href="assets/css/styles.min.css" />
++</head>
++<body class="font-sans text-gray-800 bg-white">
++<header class="p-4 shadow-md bg-amber-50">
++  <nav class="container mx-auto flex justify-between items-center">
++    <a href="index.html" class="text-2xl font-bold text-amber-700">Khisa</a>
++    <ul class="flex space-x-4">
++      <li><a href="services.html" class="hover:underline">Services</a></li>
++      <li><a href="portfolio.html" class="hover:underline">Portfolio</a></li>
++      <li><a href="about.html" class="hover:underline">About</a></li>
++      <li><a href="contact.html" class="hover:underline">Contact</a></li>
++    </ul>
++  </nav>
++</header>
++<main class="container mx-auto px-4 py-12 space-y-12">
++  <h1 class="text-3xl font-bold text-center mb-8 text-amber-700">Our Services</h1>
++  <div class="grid md:grid-cols-2 gap-8">
++    <div class="opacity-0 translate-y-6" data-animate>
++      <img src="assets/images/service-panels.webp" alt="Wooden wall panels" class="w-full h-48 object-cover rounded mb-4" loading="lazy" />
++      <h2 class="text-xl font-semibold mb-2">Wooden Wall Panels</h2>
++      <p>Custom-designed wooden panels bringing warmth to any space.</p>
++    </div>
++    <div class="opacity-0 translate-y-6" data-animate>
++      <img src="assets/images/service-furniture.webp" alt="Custom wooden furniture" class="w-full h-48 object-cover rounded mb-4" loading="lazy" />
++      <h2 class="text-xl font-semibold mb-2">Furniture</h2>
++      <p>Handcrafted wooden furniture tailored to your style.</p>
++    </div>
++    <div class="opacity-0 translate-y-6" data-animate>
++      <img src="assets/images/service-flooring.webp" alt="Wooden flooring" class="w-full h-48 object-cover rounded mb-4" loading="lazy" />
++      <h2 class="text-xl font-semibold mb-2">Flooring</h2>
++      <p>Durable and elegant wooden flooring solutions.</p>
++    </div>
++    <div class="opacity-0 translate-y-6" data-animate>
++      <img src="assets/images/service-decor.webp" alt="Wooden decor" class="w-full h-48 object-cover rounded mb-4" loading="lazy" />
++      <h2 class="text-xl font-semibold mb-2">Decor</h2>
++      <p>Unique wooden decor pieces for timeless interiors.</p>
++    </div>
++  </div>
++</main>
++<footer class="bg-amber-50 text-center p-4">&copy; <span id="year"></span> Khisa</footer>
++<script defer src="assets/js/main.min.js"></script>
++<script defer>document.getElementById('year').textContent=new Date().getFullYear();</script>
++</body>
++</html>
+ 
+EOF
+)
